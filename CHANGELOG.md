@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.17 - 2026-11-30
+
+- Rebuild both Linux native payloads with github.com/go-sql-driver/mysql v1.11.0 for updated authentication and server packet validation.
+
 ## 1.3.16 - 2026-11-26
 
 - Use the upstream Gorilla WebSocket masking fix for GHSA-w67g-5rqw-f597.

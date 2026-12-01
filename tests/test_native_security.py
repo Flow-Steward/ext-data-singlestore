@@ -126,12 +126,19 @@ def test_packager_rejects_hash_consistent_old_payload(tmp_path, target):
         package.package_extension(fixture, target, tmp_path / "out")
 
 
-def test_previous_mysql_driver_is_below_the_reviewed_floor():
+@pytest.mark.parametrize(
+    ("module", "old", "fixed"),
+    [
+        ("github.com/go-sql-driver/mysql", "v1.10.2", "v1.11.0"),
+        ("github.com/golang-jwt/jwt/v5", "v5.3.1", "v5.4.0"),
+    ],
+)
+def test_previous_native_dependency_is_below_the_reviewed_floor(module, old, fixed):
     baseline = json.loads((ROOT / "scripts/native-security-baseline.json").read_text())
-    record = {
-        "go_version": "go1.27.4",
-        "modules": {"github.com/go-sql-driver/mysql": "v1.10.2"},
-        "module_gaps": [],
-    }
+    record = {"go_version": "go1.27.4", "modules": {module: old}, "module_gaps": []}
+
     with pytest.raises(ValueError, match="module below security floor"):
         native_security.check_floors(record, baseline)
+
+    record["modules"][module] = fixed
+    native_security.check_floors(record, baseline)

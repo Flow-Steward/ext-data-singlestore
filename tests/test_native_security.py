@@ -131,6 +131,7 @@ def test_packager_rejects_hash_consistent_old_payload(tmp_path, target):
     [
         ("github.com/go-sql-driver/mysql", "v1.10.2", "v1.11.0"),
         ("github.com/golang-jwt/jwt/v5", "v5.3.1", "v5.4.0"),
+        ("github.com/googleapis/enterprise-certificate-proxy", "v0.3.25", "v0.3.26"),
     ],
 )
 def test_previous_native_dependency_is_below_the_reviewed_floor(module, old, fixed):

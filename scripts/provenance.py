@@ -35,8 +35,8 @@ def main():
     ):
         raise ValueError("selected SDK does not match the verified official source")
     data = {
-        "upstream_commit": "24762d91babd43d91afc3daeeece1cb446266c54",
-        "upstream_tag": "v1.18.0",
+        "upstream_commit": "e396fc7d4787ac3aaa9b369764d91e4f9241ba9e",
+        "upstream_tag": "v1.19.0",
         "source": "https://github.com/googleapis/mcp-toolbox",
         "go_image": "golang:1.27.3-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0",
         "go_image_role": "bootstrap",
@@ -52,8 +52,13 @@ def main():
         ),
         "security_baseline": baseline,
         "build_identities": json.loads((ROOT / "scripts/native-build-identities.json").read_text()),
-        "approved_profiles": json.loads((ROOT / "scripts/approved-profile-baseline.json").read_text()),
-        "patches": {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted((ROOT / "scripts/patches").glob("*.patch"))},
+        "approved_profiles": json.loads(
+            (ROOT / "scripts/approved-profile-baseline.json").read_text()
+        ),
+        "patches": {
+            path.relative_to(ROOT).as_posix(): digest(path)
+            for path in sorted((ROOT / "scripts/patches").glob("*.patch"))
+        },
         "binaries": records,
     }
     (ROOT / "toolbox-provenance.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")

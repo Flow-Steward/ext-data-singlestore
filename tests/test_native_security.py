@@ -132,6 +132,18 @@ def test_packager_rejects_hash_consistent_old_payload(tmp_path, target):
         ("github.com/go-sql-driver/mysql", "v1.10.2", "v1.11.0"),
         ("github.com/golang-jwt/jwt/v5", "v5.3.1", "v5.4.0"),
         ("github.com/googleapis/enterprise-certificate-proxy", "v0.3.25", "v0.3.26"),
+        ("cloud.google.com/go/cloudsqlconn", "v1.27.1", "v1.27.2"),
+        ("github.com/googleapis/gax-go/v2", "v2.27.0", "v2.27.1"),
+        ("go.opentelemetry.io/otel", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/exporters/otlp/otlptrace", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/log", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/metric", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/sdk", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/sdk/metric", "v1.47.0", "v1.48.0"),
+        ("go.opentelemetry.io/otel/trace", "v1.47.0", "v1.48.0"),
+        ("google.golang.org/genai", "v1.79.1", "v1.80.0"),
     ],
 )
 def test_previous_native_dependency_is_below_the_reviewed_floor(module, old, fixed):

@@ -166,7 +166,7 @@ def test_packager_rejects_hash_consistent_old_payload(tmp_path, target):
         ("go.opentelemetry.io/otel/sdk", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/sdk/metric", "v1.47.0", "v1.48.0"),
         ("go.opentelemetry.io/otel/trace", "v1.47.0", "v1.48.0"),
-        ("google.golang.org/genai", "v1.82.0", "v1.83.0"),
+        ("google.golang.org/genai", "v1.83.0", "v1.85.0"),
     ],
 )
 def test_previous_native_dependency_is_below_the_reviewed_floor(module, old, fixed):
